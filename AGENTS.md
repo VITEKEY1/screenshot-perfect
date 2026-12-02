@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Game architecture
+- Keep the canvas simulation in src/game and React responsible for menus and HUD; this isolates frame-rate work from UI updates.
+- Use Kontra's fixed-step GameLoop for combat and localStorage for the explicitly requested offline save; no network service is required.
+- Define canvas palette and interface colors in src/styles.css tokens; the renderer reads the palette when initialized.
+- Rewarded advertising is a local simulation behind a replaceable reward flow, not an AdMob integration.
